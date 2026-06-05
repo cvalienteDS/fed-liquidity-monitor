@@ -1,0 +1,12 @@
+.env
+data/cache/*.parquet
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+*.DS_Store

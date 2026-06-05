@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "liquidity-monitor"
+version = "0.1.0"
+description = "FED net liquidity monitor: SPY vs BIL rotation signal based on WALCL - TGA - RRP"
+requires-python = ">=3.11"
+dependencies = [
+    "fredapi",
+    "yfinance",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "plotly",
+    "python-dotenv",
+    "streamlit",
+    "jupyter",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/liquidity_monitor"]
