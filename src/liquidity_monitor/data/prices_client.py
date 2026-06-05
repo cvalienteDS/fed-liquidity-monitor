@@ -18,6 +18,9 @@ def download_prices(
         return pd.read_parquet(cache_path)
 
     raw = yf.download(ticker, start=start, auto_adjust=True, progress=False)
+    # Flatten MultiIndex columns (yfinance >= 0.2.x returns MultiIndex)
+    if isinstance(raw.columns, pd.MultiIndex):
+        raw.columns = raw.columns.get_level_values(0)
     df = raw[["Close"]].rename(columns={"Close": "close"})
     df.index = pd.to_datetime(df.index)
     df.index.name = "date"
