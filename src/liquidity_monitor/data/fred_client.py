@@ -13,8 +13,11 @@ CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 def _get_fred() -> Fred:
     api_key = os.getenv("FRED_API_KEY")
-    if not api_key:
-        raise ValueError("FRED_API_KEY not set. Copy .env.example to .env and add your key.")
+    if not api_key or api_key == "your_key_here":
+        raise ValueError(
+            "FRED_API_KEY not set. Edit .env and add your real key "
+            "(get one free at https://fred.stlouisfed.org/docs/api/api_key.html)."
+        )
     return Fred(api_key=api_key)
 
 

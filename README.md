@@ -17,12 +17,19 @@ cp .env.example .env
 # edita .env y añade tu FRED_API_KEY
 ```
 
-## Ejecutar notebook de exploración
+## Ejecutar exploración (Fase 1)
 
 ```bash
-source .venv/bin/activate
-jupyter notebook notebooks/01_exploracion_series.ipynb
+.venv/bin/python scripts/01_exploracion_series.py
 ```
 
-El notebook descarga las 5 series FRED, calcula Net Liquidity y las visualiza.
+El script descarga las 5 series FRED, calcula Net Liquidity y guarda dos gráficos en `data/figures/`.
 Los datos se cachean en `data/cache/` como parquet para evitar descargas repetidas.
+
+El script usa celdas `# %%` (formato percent) por lo que también se puede abrir y ejecutar interactivamente desde VSCode o Jupyter (`jupytext`).
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest tests/ -q
+```

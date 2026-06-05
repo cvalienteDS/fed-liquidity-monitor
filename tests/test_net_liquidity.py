@@ -17,13 +17,14 @@ def test_net_liquidity_formula():
 
     result = compute_net_liquidity(walcl, tga, rrp)
 
-    expected = walcl["value"] - tga["value"] - rrp["value"]
-    expected.index.name = "date"
+    expected = (walcl["value"] - tga["value"] - rrp["value"]).rename("net_liquidity")
+    expected.index.freq = None
 
     pd.testing.assert_series_equal(
         result["net_liquidity"],
-        expected.rename("net_liquidity"),
+        expected,
         check_names=True,
+        check_freq=False,
     )
 
 
@@ -35,7 +36,7 @@ def test_pct_change_1w():
     result = compute_net_liquidity(walcl, tga, rrp)
 
     net = result["net_liquidity"]
-    expected_1w = net.pct_change(1) * 100
+    expected_1w = (net.pct_change(1) * 100).rename("pct_change_1w")
     pd.testing.assert_series_equal(result["pct_change_1w"], expected_1w)
 
 
@@ -47,7 +48,7 @@ def test_pct_change_4w():
     result = compute_net_liquidity(walcl, tga, rrp)
 
     net = result["net_liquidity"]
-    expected_4w = net.pct_change(4) * 100
+    expected_4w = (net.pct_change(4) * 100).rename("pct_change_4w")
     pd.testing.assert_series_equal(result["pct_change_4w"], expected_4w)
 
 
