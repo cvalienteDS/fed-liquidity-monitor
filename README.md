@@ -10,14 +10,24 @@ Métrica núcleo: `NetLiquidity = WALCL − TGA − RRP`
 
 ## Resultados del backtest (2010–2026)
 
+> Cifras recalculadas tras corregir el bug de unidades del RRP (ver más abajo). Estrategia = lag 1 semana.
+
 | Métrica | Estrategia | SPY Buy & Hold | 60/40 SPY/BIL |
 |---|---|---|---|
-| CAGR | 11.64 % | 14.29 % | — |
-| Sharpe | **0.91** | 0.87 | 0.92 |
-| Max Drawdown | **−22.2 %** | −33.7 % | −21.2 % |
-| Sortino | 0.86 | 1.07 | — |
+| CAGR | 13.28 % | 14.29 % | — |
+| Sharpe | **1.00** | 0.87 | 0.92 |
+| Max Drawdown | **−19.1 %** | −33.7 % | −21.2 % |
+| Sortino | 0.98 | 1.07 | — |
 
-**Conclusión:** la estrategia **protege mejor en caídas** (−22 % vs −34 %) con un Sharpe ligeramente superior, pero **renta menos en total** porque a veces sale a BIL y se pierde rebotes. Funciona como **filtro de régimen**, no como predictor de retornos semanales.
+**Glosario rápido de métricas:**
+- **CAGR** — crecimiento anual medio de tu dinero (con interés compuesto). Más alto = ganas más.
+- **Sharpe** — rentabilidad por unidad de riesgo/volatilidad. >1 bueno, <1 mediocre. ¿Compensa el sufrimiento?
+- **Sortino** — como Sharpe pero solo penaliza las caídas, no los vaivenes al alza.
+- **Max Drawdown** — la peor caída de pico a fondo. Menos negativo = menos doloroso.
+
+**Conclusión:** la estrategia gana casi lo mismo que comprar y mantener el SP500 (13,3 % vs 14,3 % anual) pero con **mucho menos dolor en las caídas** (−19 % vs −34 %) y mejor Sharpe (1,00 vs 0,87). Veredicto del validador: **NO-GO** — pasa Sharpe y drawdown, pero falla la correlación predictiva (corr rolling >0.5 solo el 1.5 % del histórico; lag óptimo 4 semanas). Es decir: sirve como **filtro de régimen / riesgo, no como predictor** de la semana siguiente.
+
+> **Fix de unidades (rama `fix/rrp-units`):** WALCL y TGA llegan de FRED en *millones* y RRP en *miles de millones*. La versión previa los restaba en crudo, contando el RRP 1000× de menos y corrompiendo el histórico 2021-23 (cuando el RRP valía ~$2,3 B). Ahora se normaliza todo a miles de millones.
 
 ### Evolución equity curves
 
